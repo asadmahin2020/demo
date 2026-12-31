@@ -1,0 +1,348 @@
+cd <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BrightSmile Dental Clinic</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      color: #1f2937;
+      background-color: #f9fafb;
+      line-height: 1.6;
+    }
+
+    /* Navigation */
+    header {
+      background: #ffffff;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    nav {
+      max-width: 1100px;
+      margin: auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #0284c7;
+      text-decoration: none;
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 1.5rem;
+      align-items: center;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #374151;
+      font-weight: 500;
+    }
+
+    .nav-links a:hover {
+      color: #0284c7;
+    }
+
+    .btn {
+      display: inline-block;
+      background: #0284c7;
+      color: #ffffff;
+      padding: 0.65rem 1.25rem;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn:hover {
+      background: #0369a1;
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: #0284c7;
+      border: 2px solid #0284c7;
+    }
+
+    .btn-outline:hover {
+      background: #e0f2fe;
+    }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(135deg, #e0f2fe 0%, #f0f9ff 100%);
+      padding: 5rem 1.5rem;
+      text-align: center;
+    }
+
+    .hero-content {
+      max-width: 700px;
+      margin: auto;
+    }
+
+    .hero h1 {
+      font-size: 2.75rem;
+      color: #0f172a;
+      margin-bottom: 1rem;
+      line-height: 1.2;
+    }
+
+    .hero p {
+      font-size: 1.15rem;
+      color: #475569;
+      margin-bottom: 2rem;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    /* Sections */
+    section {
+      max-width: 1100px;
+      margin: auto;
+      padding: 4rem 1.5rem;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 2rem;
+      margin-bottom: 2.5rem;
+      color: #0f172a;
+    }
+
+    /* Services Grid */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: #ffffff;
+      padding: 2rem;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+      text-align: center;
+      border-top: 4px solid #0284c7;
+    }
+
+    .card h3 {
+      margin-bottom: 0.75rem;
+      color: #0f172a;
+    }
+
+    .card p {
+      color: #4b5563;
+      font-size: 0.95rem;
+    }
+
+    /* About Section */
+    .about {
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 3rem 2rem;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .about ul {
+      list-style: none;
+      margin-top: 1rem;
+    }
+
+    .about li {
+      margin-bottom: 0.5rem;
+      color: #334155;
+    }
+
+    .about li::before {
+      content: "✓ ";
+      color: #0284c7;
+      font-weight: bold;
+    }
+
+    /* Contact / Booking Form */
+    .contact-box {
+      max-width: 600px;
+      margin: auto;
+      background: #ffffff;
+      padding: 2.5rem;
+      border-radius: 12px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    }
+
+    .form-group {
+      margin-bottom: 1.2rem;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 0.4rem;
+      font-weight: 500;
+      font-size: 0.95rem;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 0.75rem;
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+      font-size: 1rem;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: #0284c7;
+    }
+
+    /* Footer */
+    footer {
+      background: #0f172a;
+      color: #cbd5e1;
+      text-align: center;
+      padding: 2rem 1.5rem;
+      margin-top: 2rem;
+    }
+
+    @media (max-width: 640px) {
+      .nav-links {
+        display: none;
+      }
+      .hero h1 {
+        font-size: 2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header>
+    <nav>
+      <a href="#" class="logo">BrightSmile Dental</a>
+      <ul class="nav-links">
+        <li><a href="#services">Services</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact" class="btn" style="color: #fff;">Book Appointment</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <div class="hero">
+    <div class="hero-content">
+      <h1>Gentle, Modern Dental Care for Your Family</h1>
+      <p>Experience pain-free checkups, cosmetic dentistry, and personalized treatment plans in a calm, welcoming environment.</p>
+      <div class="hero-buttons">
+        <a href="#contact" class="btn">Book a Visit</a>
+        <a href="#services" class="btn btn-outline">Our Services</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Services -->
+  <section id="services">
+    <h2 class="section-title">Our Services</h2>
+    <div class="services-grid">
+      <div class="card">
+        <h3>Routine Checkups</h3>
+        <p>Comprehensive dental exams, digital X-rays, and professional cleanings to keep your teeth healthy year-round.</p>
+      </div>
+      <div class="card">
+        <h3>Teeth Whitening</h3>
+        <p>Safe, in-office whitening treatments designed to brighten your smile by several shades in a single visit.</p>
+      </div>
+      <div class="card">
+        <h3>Implants &amp; Crowns</h3>
+        <p>Durable, natural-looking restorative solutions to repair damaged teeth or replace missing ones permanently.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about">
+    <div class="about">
+      <div>
+        <h2 style="font-size: 1.8rem; margin-bottom: 1rem; color: #0f172a;">Why Choose BrightSmile?</h2>
+        <p style="color: #475569;">We combine modern dental technology with a compassionate team so every visit feels easy and stress-free.</p>
+      </div>
+      <div>
+        <ul>
+          <li>Experienced, board-certified dentists</li>
+          <li>Latest low-radiation digital imaging</li>
+          <li>Flexible evening &amp; weekend appointments</li>
+          <li>Transparent pricing and insurance support</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Booking Form -->
+  <section id="contact">
+    <h2 class="section-title">Request an Appointment</h2>
+    <div class="contact-box">
+      <form onsubmit="alert('Demo form submitted! We will contact you shortly.'); return false;">
+        <div class="form-group">
+          <label for="name">Full Name</label>
+          <input type="text" id="name" placeholder="Jane Doe" required>
+        </div>
+        <div class="form-group">
+          <label for="phone">Phone Number</label>
+          <input type="tel" id="phone" placeholder="+1 (555) 123-4567" required>
+        </div>
+        <div class="form-group">
+          <label for="service">Service Needed</label>
+          <select id="service">
+            <option>General Checkup &amp; Cleaning</option>
+            <option>Teeth Whitening</option>
+            <option>Implants / Crowns</option>
+            <option>Emergency Pain Relief</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="date">Preferred Date</label>
+          <input type="date" id="date" required>
+        </div>
+        <button type="submit" class="btn" style="width: 100%;">Submit Request</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2026 BrightSmile Dental Clinic (Demo). All rights reserved.</p>
+    <p style="font-size: 0.85rem; margin-top: 0.5rem;">123 Main Street &bull; Open Mon–Sat: 9:00 AM – 6:00 PM</p>
+  </footer>
+
+</body>
+</html>
